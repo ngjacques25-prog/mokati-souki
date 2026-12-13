@@ -21,7 +21,7 @@
      Supabase > Project Settings > API. Cette clé est faite pour être publique ;
      la sécurité vient des règles du fichier supabase/schema.sql (ajout seulement).
      Tant que ces deux valeurs sont vides, l'application garde l'envoi par e-mail. */
-  const SUPABASE_URL = "";
+  const SUPABASE_URL = "https://thtmiofjzoybcbtluesk.supabase.co";
   const SUPABASE_KEY = "";
   const TABLES = { client: "liste_attente", coiffeur: "candidatures_fondateurs" };
   const COLUMNS = {
