@@ -36,7 +36,7 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 - [x] Créer le projet Supabase, exécuter `schema.sql` et coller l'URL et la clé publique dans `livrable-final/app.js`
 - [x] Vérifier qu'une inscription de test arrive bien dans Supabase
 - [ ] Compléter les pages légales : statut juridique, adresse, hébergeur, durée de conservation, responsabilité, droit applicable
-- [ ] Mettre l'aperçu en ligne (Netlify, GitHub Pages ou Lovable)
+- [x] Mettre l'aperçu en ligne (GitHub Pages : https://ngjacques25-prog.github.io/mokati-souki/)
 - [ ] Faire tester l'aperçu par 3 à 5 vrais coiffeurs et clients, sur leurs téléphones
 - [ ] Vérifier l'export des inscriptions dans Excel
 
@@ -61,3 +61,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 13/12/2026 | Projet sauvegardé sur GitHub |
 | 13/12/2026 | Supabase branché : les deux formulaires enregistrent les inscriptions en ligne (test réussi, lecture publique bloquée) |
 | 13/12/2026 | Mise en ligne préparée : e-mail perso retiré de l'historique, page d'accueil du dépôt qui renvoie vers l'aperçu, hébergeur (GitHub Pages) ajouté aux mentions légales et à la confidentialité |
+| 13/12/2026 | Dépôt rendu public et GitHub Pages activé : l'aperçu est en ligne sur https://ngjacques25-prog.github.io/mokati-souki/ |
