@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport QA — MOKATI SOUKI</title>
+<style>
+body { margin: 0; background: #faf6ef; color: #1c1713; font: 16px/1.6 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.25; }
+h1 { font-size: 2.1rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.5rem; margin: 3rem 0 .5rem; }
+h3 { font-size: 1.15rem; margin: 0; }
+.muted { color: #6b6056; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border: 1px solid #e3dacd; }
+th { background: #f1e9dc; }
+td.n { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+article { background: #fff; border: 1px solid #e3dacd; border-radius: 14px; padding: 1.25rem; margin: 1rem 0; break-inside: avoid; }
+article header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: baseline; }
+.note { font-weight: 600; white-space: nowrap; }
+dl { margin: .75rem 0 0; }
+dt { font-weight: 600; margin-top: .6rem; }
+dd { margin: 0; }
+blockquote { margin: .75rem 0 0; padding-left: .9rem; border-left: 3px solid #c8a45d; font-style: italic; }
+</style>
+</head>
+<body>
+<main>
+<h1>Rapport de test QA — MOKATI SOUKI</h1>
+<p class="muted">11 décembre 2026 · Version testée : dossier « application » · Version corrigée : dossier « livrable-final »</p>
+
+<p><strong>La note moyenne passe de 4,5/10 à 8,4/10 après corrections.</strong> L'application était agréable mais perdait les saisies, se lisait mal en texte agrandi, et une donnée abîmée suffisait à bloquer la page de suivi. Ces défauts sont corrigés.</p>
+<p><strong>Le principal problème n'est que contourné :</strong> sans base de données, une inscription n'arrive chez MOKATI SOUKI que si la personne envoie elle-même l'e-mail préparé par l'application.</p>
+
+<h2>Méthode et limites</h2>
+<p>Les 5 utilisateurs sont fictifs : leurs avis et leurs notes sont une estimation de testeur, pas des retours réels. Les constats techniques viennent de tests exécutés dans un navigateur, en 320 × 640, 375 × 812 et 1280 × 800, en grande partie par script.</p>
+<p>Non testé : vrais téléphones, lecteurs d'écran, envoi réel d'un e-mail, ouverture de l'export dans Excel.</p>
+
+<h2>Synthèse</h2>
+<div class="scroll"><table><thead><tr><th>Utilisateur simulé</th><th>Besoin</th><th>Avant</th><th>Après</th></tr></thead><tbody id="sum"></tbody></table></div>
+
+<h2>Tests détaillés</h2>
+<div id="tests"></div>
+
+<h2>Ce qui reste à faire</h2>
+<div class="scroll"><table>
+<thead><tr><th>Priorité</th><th>Point</th><th>Proposition</th></tr></thead>
+<tbody>
+<tr><td>Haute</td><td>Les inscriptions n'arrivent pas automatiquement</td><td>Brancher une base de données en ligne avant toute diffusion. Alternative plus rapide : un service de formulaire hébergé.</td></tr>
+<tr><td>Haute</td><td>Pages légales avec des passages « [à compléter] »</td><td>Renseigner statut juridique, adresse, hébergeur, durée de conservation, responsabilité et droit applicable.</td></tr>
+<tr><td>Moyenne</td><td>La page Inscriptions n'a pas de mot de passe</td><td>Un mot de passe sans serveur serait contournable. À traiter avec la base de données.</td></tr>
+<tr><td>Moyenne</td><td>Essai sur de vrais appareils et avec de vraies personnes</td><td>Faire essayer l'application à 3 à 5 clients et coiffeurs.</td></tr>
+<tr><td>Basse</td><td>Sur ordinateur, l'application reste une colonne étroite</td><td>Prévoir une mise en page large si l'usage sur ordinateur devient important.</td></tr>
+<tr><td>Basse</td><td>En texte agrandi à 200 %, la barre du bas occupe 122 px sur 640</td><td>La rendre non fixe dans ce cas.</td></tr>
+</tbody></table></div>
+</main>
+<script>
+const U = [
+ { n: "Aminata, 24 ans", p: "Étudiante à Marseille, pressée, petit téléphone", b: "S'inscrire vite", t: [
+  ["Trouver le bon bouton dès l'ouverture", 5, 9, "Je vois une belle photo, mais je ne sais pas quoi faire.", "Sur un écran de 320 × 640, les deux boutons principaux sont hors de l'écran ou cachés par la barre du bas.", "Photo raccourcie et texte d'introduction placé sous les boutons sur les petits écrans.", "Les deux boutons sont visibles sans défiler."],
+  ["S'inscrire, avec un double-clic sur le bouton", 4, 7, "On me dit que je suis inscrite, puis que rien n'a été envoyé. Je suis inscrite ou pas ?", "Message contradictoire : l'inscription reste sur le téléphone. Le double-clic, lui, ne crée pas de doublon.", "Nouvel écran « plus qu'une étape » : récapitulatif, e-mail prêt à envoyer, bouton pour copier le texte. Alternative durable : base de données en ligne.", "L'e-mail est bien préparé. La note reste à 7 car l'envoi dépend encore de la personne."],
+  ["S'inscrire depuis une ville absente de la liste", 3, 9, "Marseille n'existe pas. Je mens ou je pars ?", "Seuls Paris, Île-de-France et Lyon sont proposés, et le champ est obligatoire.", "Choix « Autre ville » avec un champ à remplir. Cela permet aussi de repérer les prochaines villes à ouvrir.", "« Marseille » est bien enregistré."],
+ ]},
+ { n: "Kevin, 31 ans", p: "Barbier, remplit le formulaire entre deux clients", b: "Devenir coiffeur fondateur", t: [
+  ["Consulter la confidentialité en cours de saisie", 3, 9, "J'ai tout perdu. Je ne recommence pas.", "Le formulaire revient vide après un passage sur une autre page.", "Brouillon gardé le temps de l'onglet, effacé après validation.", "Prénom, e-mail et ville sont retrouvés au retour."],
+  ["Saisies inhabituelles : faux numéro, emoji, nom très long", 5, 9, "Ça accepte n'importe quoi, et mon profil affiche un symbole bizarre.", "« ........ » est accepté comme téléphone et « .@..fr » comme e-mail. Un emoji en tête du prénom s'affiche cassé. Le nom très long passe bien.", "Contrôles renforcés et affichage des emojis corrigé.", "Les faux numéros et e-mails sont refusés, les formats valides acceptés, l'emoji s'affiche."],
+  ["Valider sa candidature, stockage bloqué", 4, 7, "Qui va lire ma candidature ?", "La candidature n'arrive à personne. Si le navigateur bloque le stockage, impossible de continuer.", "Même écran d'envoi par e-mail, qui fonctionne aussi sans stockage.", "L'écran s'affiche dans les deux cas. Note limitée par l'absence de base de données."],
+ ]},
+ { n: "Josiane, 62 ans", p: "Vue fatiguée, peu à l'aise avec le numérique", b: "Lire et naviguer sans effort", t: [
+  ["Agrandir le texte à 200 %", 3, 8, "Je dois faire glisser la page de gauche à droite, et le titre passe sur le logo.", "Les pages débordent (jusqu'à 372 px pour un écran de 320). Le titre recouvre le logo.", "Mise en page souple : textes, vignettes et barre du bas s'adaptent.", "Plus aucun débordement sur les 5 pages vérifiées. La barre du bas reste assez haute."],
+  ["Comprendre ses erreurs et naviguer au clavier", 6, 8, "Je ne vois pas où je suis ni combien il me reste à corriger.", "Le contour doré du champ actif contraste trop peu (2,15 pour 3 recommandé). Pas de nombre d'erreurs ni de lien vers le contenu.", "Contour brun foncé, message « 3 champs sont à corriger », lien « Aller au contenu », zones tactiles agrandies.", "Le message s'affiche et le premier champ en erreur est sélectionné. À confirmer avec un lecteur d'écran."],
+  ["Ouvrir un lien recopié avec une barre en trop", 6, 9, "Page introuvable ? On m'a pourtant donné ce lien.", "L'adresse « #/liste-attente/ » affiche une erreur.", "La barre finale est ignorée.", "La bonne page s'ouvre."],
+ ]},
+ { n: "Nadia, 38 ans", p: "Mère de deux enfants, tablette familiale partagée", b: "Inscrire ses enfants, rester discrète", t: [
+  ["Toucher « Filles » pour inscrire sa fille et son fils", 5, 9, "J'ai choisi Filles, et le formulaire ne le sait pas.", "Les quatre vignettes mènent au même formulaire vide, sans question sur les personnes à coiffer.", "Champ « Pour qui ? » à choix multiples, prérempli selon la vignette.", "« Filles » est coché à l'arrivée et d'autres choix peuvent être ajoutés."],
+  ["Corriger sa ville après inscription", 4, 9, "On me répond que je suis déjà inscrite. Et je fais comment ?", "Un e-mail déjà inscrit est refusé, sans moyen de modifier.", "Une nouvelle inscription avec le même e-mail remplace l'ancienne, avec un message clair.", "La ville est mise à jour, sans doublon."],
+  ["Protéger ses informations sur la tablette", 3, 7, "Toute la famille peut lire mon e-mail en bas de page.", "Un lien public en bas de page ouvre la liste de toutes les inscriptions.", "Lien retiré, bouton « Effacer mes infos » après l'inscription, politique de confidentialité mise à jour. Accès du responsable par « gestion.html ».", "L'effacement fonctionne. La page reste accessible à qui connaît son adresse."],
+ ]},
+ { n: "Thomas, 45 ans", p: "Responsable du suivi des inscriptions", b: "Des données fiables et exportables", t: [
+  ["Ouvrir le suivi avec une donnée abîmée", 2, 9, "La page ne s'ouvre plus du tout.", "Une seule entrée invalide bloque toute la page Inscriptions.", "Les entrées invalides sont ignorées. Bouton « Tout effacer » ajouté.", "La page s'ouvre et affiche les entrées valides."],
+  ["Exporter vers Excel", 5, 8, "Les numéros risquent de perdre leur zéro, et les dates sont illisibles.", "Téléphone exporté comme un nombre, dates au format technique, titres de colonnes sans accents.", "Téléphone protégé, dates françaises, colonnes claires.", "Contenu du fichier vérifié, mais pas encore ouvert dans Excel."],
+  ["Saisies malveillantes et suppression par erreur", 9, 9, "Rien de suspect.", "Aucun problème : le code saisi n'est pas exécuté, les formules Excel sont neutralisées, annuler une suppression conserve les données.", "Aucune correction nécessaire.", "Code malveillant toujours non exécuté dans la version finale."],
+ ]},
+];
+const avg = (u, i) => (u.t.reduce((s, t) => s + t[i], 0) / u.t.length).toFixed(1).replace(".", ",") + "/10";
+const all = { t: U.flatMap((u) => u.t) };
+document.getElementById("sum").innerHTML = U.map((u) => `<tr><td><strong>${u.n}</strong><br>${u.p}</td><td>${u.b}</td><td class="n">${avg(u, 1)}</td><td class="n">${avg(u, 2)}</td></tr>`).join("")
+  + `<tr><th colspan="2">Moyenne des 15 tests</th><td class="n">${avg(all, 1)}</td><td class="n">${avg(all, 2)}</td></tr>`;
+let k = 0;
+document.getElementById("tests").innerHTML = U.map((u) => `<h2>${u.n}</h2><p class="muted">${u.p}</p>` + u.t.map((t) => `<article><header><h3>Test ${++k}. ${t[0]}</h3><span class="note">${t[1]}/10 → ${t[2]}/10</span></header>
+<blockquote>« ${t[3]} »</blockquote><dl><dt>Constat</dt><dd>${t[4]}</dd><dt>Correction</dt><dd>${t[5]}</dd><dt>Résultat après correction</dt><dd>${t[6]}</dd></dl></article>`).join("")).join("");
+</script>
+</body>
+</html>
