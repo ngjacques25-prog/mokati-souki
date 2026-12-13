@@ -114,4 +114,4 @@ Si la connexion GitHub doit être refaite (fenêtre « Connect to GitHub »), la
 - Site Lovable publié : https://mokati-souki.lovable.app
 - Projet Lovable : « Afro Hair Hub » (espace « jacques' Lovable »)
 - Rapport QA sur Google Drive : « Rapport de test QA - Application MOKATI SOUKI »
-- Notion : la page « Mokati Souki — Application & Développement » a été supprimée ; sa copie est dans `notion-a-publier/sauvegarde-application-et-developpement.md`. L'espace Notion gratuit est à sa limite de blocs.
+- Notion : la page « Mokati Souki — Application & Développement » a été supprimée ; sa copie est dans `notion-a-publier/sauvegarde-application-et-developpement.md`. L'espace Notion est organisé depuis le 13/12/2026 en socle + 4 pôles, avec CRM et Journal des corrections.
