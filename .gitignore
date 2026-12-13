@@ -1,0 +1,17 @@
+# Réglages locaux de Claude
+.claude/
+
+# Ancienne version de l'aperçu, remplacée par livrable-final/
+application/
+
+# Copies de sauvegarde
+*.bak
+
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secrets : ne jamais envoyer sur GitHub
+.env
+.env.*
