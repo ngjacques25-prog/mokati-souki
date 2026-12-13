@@ -9,7 +9,7 @@ Le propriétaire du projet n'est pas développeur : réponds en français, en te
 **Avancement : environ 37 %.** Le détail des étapes est dans `SUIVI.md`.
 
 - **Fait** : étude et stratégie, maquette Lovable (15 écrans, données fictives), application aperçu, tests QA (note 4,5 puis 8,4/10), sauvegarde sur GitHub.
-- **Base de données active (13/12/2026)** : les inscriptions partent vers Supabase (projet `thtmiofjzoybcbtluesk`). URL et clé publique sont dans `livrable-final/app.js`. Test réussi sur les deux tables ; la lecture publique est bien refusée.
+- **Base de données active (13/12/2026)** : les inscriptions partent vers Supabase (projet `thtmiofjzoybcbtluesk`, région eu-central-1 : Francfort, Union européenne). URL et clé publique sont dans `livrable-final/app.js`. Test réussi sur les deux tables ; la lecture publique est bien refusée.
 - **Bloquant avant diffusion** : pages légales incomplètes (passages « [à compléter] »).
 
 ## Structure
