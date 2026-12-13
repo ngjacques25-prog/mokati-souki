@@ -8,7 +8,7 @@ MOKATI SOUKI met en relation des spécialistes de la coiffure afro (coiffeurs, b
 
 **Avancement : environ 37 %.** L'aperçu de l'application (liste d'attente clients et candidature des coiffeurs fondateurs) est prêt et testé (note QA 8,4/10). Il manque la base de données en ligne et les pages légales complètes avant de le diffuser.
 
-Le suivi détaillé se fait dans l'onglet **Issues** du dépôt : une tâche par action, fermée quand elle est terminée. L'onglet **Commits** montre chaque avancée, dans l'ordre.
+Le suivi détaillé est dans [SUIVI.md](SUIVI.md) : les étapes, les cases à cocher et le journal des avancées. L'onglet **Commits** montre chaque changement, dans l'ordre.
 
 ## Contenu du dépôt
 
