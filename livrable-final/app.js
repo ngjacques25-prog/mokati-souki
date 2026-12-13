@@ -212,7 +212,7 @@
   function showSent(entry) {
     const box = $("#formbox");
     box.innerHTML = `<div class="done" tabindex="-1">
-      <h3>Merci ${esc(entry.prenom)}, c'est noté !</h3>
+      <h3>Merci ${esc(entry.prenom)}, c'est noté</h3>
       <p class="lead">${entry.type === "coiffeur"
         ? "Ta candidature de coiffeur·se fondateur·rice est bien arrivée. Nous te recontactons très vite."
         : "Tu es sur la liste d'attente. Nous te préviendrons dès que la réservation ouvrira près de chez toi."}</p>
@@ -267,7 +267,7 @@
       <div class="hero">
         <img src="${IMG.hero}" alt="Femme afro aux tresses">
         <div class="logo"><b>M</b>Mokati Souki</div>
-        <h1>Le plus grand salon de coiffure du monde… sans salon.</h1>
+        <h1>Le plus grand salon de coiffure du monde… sans salon</h1>
       </div>
       <p class="intro">Bientôt : réserve ton coiffeur afro près de chez toi en 3 clics, à domicile ou en salon. Paris, Île-de-France et Lyon.</p>
       <a class="cta dark" href="#/fondateurs"><span class="ico">${ICON.scissors}</span><span class="txt"><strong>Je suis coiffeur·se</strong><span>Deviens fondateur</span></span>${ICON.arrow}</a>
@@ -279,8 +279,8 @@
     <section class="section"><div class="titleline"><h2>Comment ça marchera</h2><span class="tag">Bientôt</span></div>
       <ol class="steps">
         <li><b>1</b><span>Choisis ta coiffure<small>Tresses, locks, perruques, barber…</small></span></li>
-        <li><b>2</b><span>Trouve ton coiffeur·se<small>Près de chez toi, à domicile ou en salon.</small></span></li>
-        <li><b>3</b><span>Réserve<small>En quelques clics.</small></span></li>
+        <li><b>2</b><span>Trouve ton coiffeur·se<small>Près de chez toi, à domicile ou en salon</small></span></li>
+        <li><b>3</b><span>Réserve<small>En quelques clics</small></span></li>
       </ol>
     </section>
     <section class="section"><p class="eyebrow">Toute la famille</p><h2>Pensé pour chacun·e</h2>
@@ -292,7 +292,7 @@
         [IMG.boy, "Garçons", "Coupes enfant"],
       ].map(([src, l, t]) => `<a class="tile" href="#/liste-attente?pour=${encodeURIComponent(l)}"><img src="${src}" alt="Coiffure afro pour ${l.toLowerCase()}" loading="lazy"><div><b>${l}</b><span>${t}</span></div></a>`).join("")}</div>
       <div class="family"><img src="${IMG.family}" alt="Famille afro souriante" loading="lazy">
-        <div><p class="eyebrow">Famille</p><h3>Toute la famille, bientôt au même endroit.</h3><a class="pill" href="#/liste-attente">Rejoins la liste ${ICON.arrow}</a></div>
+        <div><h3>Toute la famille, bientôt au même endroit</h3><a class="pill" href="#/liste-attente">Rejoins la liste ${ICON.arrow}</a></div>
       </div>
     </section>`;
 
@@ -305,7 +305,8 @@
         <div class="head"><div class="avatar" id="p-avatar" aria-hidden="true">M</div>
           <div><p class="name" id="p-name">Ton prénom</p><p class="small meta"><span id="p-spec">Ta spécialité</span><span id="p-city">Ta ville</span></p></div></div>
         <div class="folio" aria-hidden="true">${`<div>${ICON.image}</div>`.repeat(3)}</div><p class="small">Ton portfolio ici</p>
-        <div class="badges">${["Expert Tresses", "Expert Locks", "Expert Barber", "Coiffeur Certifié MOKATI SOUKI"].map((b) => `<span>${b} · bientôt</span>`).join("")}</div>
+        <p class="small badges-title">Badges bientôt disponibles</p>
+        <div class="badges">${["Expert Tresses", "Expert Locks", "Expert Barber", "Coiffeur Certifié MOKATI SOUKI"].map((b) => `<span>${b}</span>`).join("")}</div>
       </div>
     </section>${formHtml("coiffeur")}</div>`;
 

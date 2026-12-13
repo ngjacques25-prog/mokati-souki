@@ -62,3 +62,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 13/12/2026 | Supabase branché : les deux formulaires enregistrent les inscriptions en ligne (test réussi, lecture publique bloquée) |
 | 13/12/2026 | Mise en ligne préparée : e-mail perso retiré de l'historique, page d'accueil du dépôt qui renvoie vers l'aperçu, hébergeur (GitHub Pages) ajouté aux mentions légales et à la confidentialité |
 | 13/12/2026 | Dépôt rendu public et GitHub Pages activé : l'aperçu est en ligne sur https://ngjacques25-prog.github.io/mokati-souki/ |
+| 13/12/2026 | Finition du design avec le plugin unslop (espacements, arrondis, libellés, étapes regroupées), proposée en demande de fusion avant publication |
