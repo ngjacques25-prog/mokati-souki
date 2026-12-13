@@ -62,3 +62,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 13/12/2026 | Supabase branché : les deux formulaires enregistrent les inscriptions en ligne (test réussi, lecture publique bloquée) |
 | 13/12/2026 | Mise en ligne préparée : e-mail perso retiré de l'historique, page d'accueil du dépôt qui renvoie vers l'aperçu, hébergeur (GitHub Pages) ajouté aux mentions légales et à la confidentialité |
 | 13/12/2026 | Dépôt rendu public et GitHub Pages activé : l'aperçu est en ligne sur https://ngjacques25-prog.github.io/mokati-souki/ |
+| 13/12/2026 | Notion réorganisé en socle + 4 pôles (Marketing commercial, Informatique, Communication, Corrections et bugs), CRM type HubSpot (Contacts, Entreprises, Affaires, Tâches, Tickets, Indicateurs), Calendrier éditorial et Journal des corrections (23 fiches, 18 corrigées, 5 ouvertes) |
