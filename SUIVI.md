@@ -60,3 +60,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 13/12/2026 | Envoi des inscriptions vers Supabase préparé |
 | 13/12/2026 | Projet sauvegardé sur GitHub |
 | 13/12/2026 | Supabase branché : les deux formulaires enregistrent les inscriptions en ligne (test réussi, lecture publique bloquée) |
+| 13/12/2026 | Mise en ligne préparée : e-mail perso retiré de l'historique, page d'accueil du dépôt qui renvoie vers l'aperçu, hébergeur (GitHub Pages) ajouté aux mentions légales et à la confidentialité |

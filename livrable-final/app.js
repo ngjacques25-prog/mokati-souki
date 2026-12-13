@@ -367,7 +367,7 @@
     "/inscriptions": { title: "Inscriptions", view: entries, bind: bindEntries },
     "/mentions-legales": { title: "Mentions légales", view: () => legal("Mentions légales", [
       ["Éditeur", "MOKATI SOUKI — statut juridique : [à compléter]", "Adresse : [à compléter]", "Directeur de la publication : Jacques Nguenguema", `Contact : ${EMAIL}`],
-      ["Hébergeur", "[à compléter]"],
+      ["Hébergeur", "GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Site : github.com"],
     ]) },
     "/confidentialite": { title: "Confidentialité", view: () => legal("Politique de confidentialité", [
       ["Données collectées", "Via le formulaire coiffeurs fondateurs : identité, coordonnées de contact, spécialité, ville et réseaux sociaux.", "Via la liste d'attente clients : prénom, e-mail, ville, personnes à coiffer et coiffure recherchée."],
@@ -377,7 +377,7 @@
         : `Une copie reste dans le navigateur de l'appareil utilisé. MOKATI SOUKI ne les reçoit que si tu envoies l'e-mail préparé à la fin du formulaire.`, `En cas de copie sur un appareil partagé, d'autres personnes pourraient voir cette copie. Tu peux l'effacer avec le bouton « Effacer mes infos » affiché après ton inscription, ou depuis la page <a href="#/inscriptions">Inscriptions de cet appareil</a>.`],
       ["Durée de conservation", "[à compléter]"],
       ["Tes droits", `Tu peux demander l'accès, la rectification ou la suppression de tes données en écrivant à ${EMAIL}.`, "Tu peux aussi adresser une réclamation à la CNIL (cnil.fr)."],
-      ["Cookies et mesure d'audience", "L'application ne dépose pas de cookie et ne mesure pas l'audience. Les polices sont chargées depuis Google Fonts."],
+      ["Cookies et mesure d'audience", "L'application ne dépose pas de cookie et ne mesure pas l'audience. Les polices sont chargées depuis Google Fonts.", "Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis), qui enregistre l'adresse IP des visiteurs pour la sécurité du service."],
     ]) },
     "/cgu": { title: "Conditions d'utilisation", view: () => legal("Conditions générales d'utilisation", [
       ["Un service en préparation", "MOKATI SOUKI est en cours de préparation. Cette application est un aperçu : elle présente le projet et permet de rejoindre la liste d'attente ou de candidater comme coiffeur·se fondateur·rice."],
