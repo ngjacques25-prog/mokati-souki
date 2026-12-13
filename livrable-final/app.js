@@ -22,7 +22,7 @@
      la sécurité vient des règles du fichier supabase/schema.sql (ajout seulement).
      Tant que ces deux valeurs sont vides, l'application garde l'envoi par e-mail. */
   const SUPABASE_URL = "https://thtmiofjzoybcbtluesk.supabase.co";
-  const SUPABASE_KEY = "";
+  const SUPABASE_KEY = "sb_publishable_WAVcBemB-LrrE8R9tUo6cw_6SU-FYov";
   const TABLES = { client: "liste_attente", coiffeur: "candidatures_fondateurs" };
   const COLUMNS = {
     client: ["prenom", "email", "ville", "pour", "specialite"],
