@@ -9,8 +9,8 @@ Le propriétaire du projet n'est pas développeur : réponds en français, en te
 **Avancement : environ 37 %.** Le détail des étapes est dans `SUIVI.md`.
 
 - **Fait** : étude et stratégie, maquette Lovable (15 écrans, données fictives), application aperçu, tests QA (note 4,5 puis 8,4/10), sauvegarde sur GitHub.
-- **Prêt mais pas activé** : l'envoi des inscriptions vers Supabase. `SUPABASE_URL` et `SUPABASE_KEY` sont vides dans `livrable-final/app.js` ; tant qu'ils le restent, l'application propose un e-mail prêt à envoyer.
-- **Bloquant avant diffusion** : pas de base de données active, et pages légales incomplètes (passages « [à compléter] »).
+- **Base de données active (13/12/2026)** : les inscriptions partent vers Supabase (projet `thtmiofjzoybcbtluesk`). URL et clé publique sont dans `livrable-final/app.js`. Test réussi sur les deux tables ; la lecture publique est bien refusée.
+- **Bloquant avant diffusion** : pages légales incomplètes (passages « [à compléter] »).
 
 ## Structure
 
@@ -54,13 +54,12 @@ Recommandations du cahier des charges, à faire valider :
 
 Par ordre de priorité. La liste complète est dans `SUIVI.md`.
 
-1. Créer le projet Supabase, exécuter `supabase/schema.sql`, coller l'URL et la clé publique dans `livrable-final/app.js`, puis vérifier qu'une inscription de test arrive.
-2. Compléter les pages légales dans `ROUTES` de `app.js` : statut juridique, adresse, hébergeur, durée de conservation, responsabilité, droit applicable.
-3. Mettre l'aperçu en ligne (Netlify, GitHub Pages ou Lovable).
-4. Faire tester par 3 à 5 vrais coiffeurs et clients, sur leurs téléphones.
-5. Trancher les décisions ouvertes ci-dessus, puis lister les champs du profil pro.
-6. Remplacer les faux profils, faux avis et photos générées de la maquette avant tout test réel.
-7. Connecter le projet Lovable « Afro Hair Hub » à GitHub.
+1. Compléter les pages légales dans `ROUTES` de `app.js` : statut juridique, adresse, hébergeur, durée de conservation, responsabilité, droit applicable.
+2. Mettre l'aperçu en ligne (Netlify, GitHub Pages ou Lovable).
+3. Faire tester par 3 à 5 vrais coiffeurs et clients, sur leurs téléphones.
+4. Trancher les décisions ouvertes ci-dessus, puis lister les champs du profil pro.
+5. Remplacer les faux profils, faux avis et photos générées de la maquette avant tout test réel.
+6. Connecter le projet Lovable « Afro Hair Hub » à GitHub.
 
 ## Règles de travail
 

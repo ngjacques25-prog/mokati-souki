@@ -13,7 +13,7 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 3 | Cadrage du MVP : scénario, mode de réservation, champs du profil pro | 5 % | En cours |
 | 4 | Application aperçu : accueil, liste d'attente, candidature des fondateurs | 10 % | Terminé |
 | 5 | Tests QA et corrections (note 4,5 puis 8,4/10) | 5 % | Terminé |
-| 6 | Base de données, mise en ligne de l'aperçu, pages légales | 10 % | À faire |
+| 6 | Base de données, mise en ligne de l'aperçu, pages légales | 10 % | En cours (base de données active) |
 | 7 | Phase 1 : comptes et profils pros réels | 15 % | À faire |
 | 8 | Phase 2 : recherche et demandes de réservation | 15 % | À faire |
 | 9 | Phase 3 : bêta fermée à Paris et en Île-de-France | 10 % | À faire |
@@ -33,8 +33,8 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 
 - [x] Préparer l'envoi des inscriptions vers Supabase dans l'application
 - [x] Écrire les tables et les règles de sécurité (`supabase/schema.sql`)
-- [ ] Créer le projet Supabase, exécuter `schema.sql` et coller l'URL et la clé publique dans `livrable-final/app.js`
-- [ ] Vérifier qu'une inscription de test arrive bien dans Supabase
+- [x] Créer le projet Supabase, exécuter `schema.sql` et coller l'URL et la clé publique dans `livrable-final/app.js`
+- [x] Vérifier qu'une inscription de test arrive bien dans Supabase
 - [ ] Compléter les pages légales : statut juridique, adresse, hébergeur, durée de conservation, responsabilité, droit applicable
 - [ ] Mettre l'aperçu en ligne (Netlify, GitHub Pages ou Lovable)
 - [ ] Faire tester l'aperçu par 3 à 5 vrais coiffeurs et clients, sur leurs téléphones
@@ -59,3 +59,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 11/12/2026 | Tests QA avec 5 profils simulés, note passée de 4,5 à 8,4/10 |
 | 13/12/2026 | Envoi des inscriptions vers Supabase préparé |
 | 13/12/2026 | Projet sauvegardé sur GitHub |
+| 13/12/2026 | Supabase branché : les deux formulaires enregistrent les inscriptions en ligne (test réussi, lecture publique bloquée) |

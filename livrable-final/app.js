@@ -324,7 +324,7 @@
         <button type="button" data-del="${esc(e.id)}" aria-label="Supprimer ${esc(e.prenom)}">Supprimer</button></div>`).join("") : '<p class="small">Aucune inscription pour le moment.</p>'}</section>`;
     };
     return `<div class="page"><p class="eyebrow">Suivi</p><h1>Inscriptions</h1>
-      <p class="lead">Les inscriptions saisies sur cet appareil. Celles des autres personnes arrivent par e-mail. Cette page n'est pas protégée par un mot de passe.</p>
+      <p class="lead">Seulement les inscriptions qui n'ont pas pu partir en ligne depuis cet appareil. Toutes les autres sont dans Supabase (Table Editor). Cette page n'est pas protégée par un mot de passe.</p>
       ${list.length ? '<div class="row"><button class="btn" id="csv" type="button">Exporter pour Excel (CSV)</button><button class="btn alt" id="wipe" type="button">Tout effacer</button></div>' : ""}
       ${group("client", "Liste d'attente")}${group("coiffeur", "Coiffeurs fondateurs")}</div>`;
   }
