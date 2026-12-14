@@ -30,7 +30,8 @@ Dans `app.js`, les deux formulaires sont décrits dans `FORMS`, les pages dans `
 
 - **Pas de compilation** : l'aperçu est en HTML, CSS et JavaScript simples, parce que Node n'est pas installé et que le fichier doit s'ouvrir d'un double-clic.
 - **Photos dans le projet** (`livrable-final/images/`), copiées depuis le site Lovable publié, pour que l'application marche hors ligne.
-- **Identité visuelle de la maquette conservée** : noir, crème, doré, titres en Playfair Display, texte en Inter. Ne pas la modifier sans accord.
+- **Identité visuelle de la maquette conservée** : noir, doré, brun, titres en Playfair Display, texte en Inter. Ne pas la modifier sans accord.
+- **Fond gris clair** (14/12/2026, demandé par Jacques) : le fond crème est remplacé par un gris très clair, cartes et champs en blanc, pour un rendu plus « application ». Deux autres fonds ont été proposés : blanc doux et sombre.
 - **Inscriptions** : envoi à Supabase d'abord. Si l'envoi échoue, l'application garde une copie sur l'appareil et propose un e-mail prêt à envoyer à mokatisouki@gmail.com.
 - **Sécurité Supabase** : la clé publique (« publishable » ou « anon ») peut être dans le code. Ne jamais y mettre la clé « service_role » ou « secret ».
 - **Page Inscriptions** : sans lien public. On l'ouvre avec `gestion.html`. Elle n'a pas de mot de passe et ne montre que les inscriptions de l'appareil.

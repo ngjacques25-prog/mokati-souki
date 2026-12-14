@@ -3,20 +3,21 @@
    une seule échelle d'arrondis, le doré réservé à l'action principale et à la marque,
    libellés en casse normale, mouvements limités aux changements de couleur. */
 :root {
-  --bg: oklch(0.973 0.012 80);
+  /* Fond gris clair « application » (14/12/2026), à la place du crème */
+  --bg: oklch(0.962 0.004 75);
   --fg: oklch(0.16 0.01 60);
   --card: #fff;
   --primary: oklch(0.18 0.01 60);
   --on-dark: oklch(0.97 0.012 80);
-  --secondary: oklch(0.93 0.018 75);
-  --muted: oklch(0.94 0.014 80);
+  --secondary: oklch(0.94 0.005 75);
+  --muted: oklch(0.955 0.004 75);
   --muted-fg: oklch(0.45 0.015 60);
   --gold: oklch(0.74 0.11 78);
   --gold-ink: oklch(0.5 0.08 60);
   --caramel: oklch(0.62 0.08 55);
   --brown: oklch(0.3 0.05 50);
   --danger: oklch(0.5 0.2 25);
-  --border: oklch(0.88 0.015 75);
+  --border: oklch(0.9 0.005 75);
   --field: oklch(0.65 0.03 70);
   --serif: "Playfair Display", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
@@ -127,7 +128,7 @@ form > * { min-width: 0; }
 label, legend { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 4px; padding: 0; }
 label i, legend i { font-style: normal; font-weight: 400; color: var(--muted-fg); }
 fieldset { border: 0; padding: 0; min-width: 0; }
-input:not([type=checkbox]), select { width: 100%; min-height: 48px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--field); border-radius: var(--r-control); padding: 8px 12px; transition: border-color .15s var(--ease); }
+input:not([type=checkbox]), select { width: 100%; min-height: 48px; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--field); border-radius: var(--r-control); padding: 8px 12px; transition: border-color .15s var(--ease); }
 input:not([type=checkbox]):hover, select:hover { border-color: var(--brown); }
 [aria-invalid=true] { border-color: var(--danger) !important; }
 .err { color: var(--danger); font-size: 0.8125rem; margin-top: 4px; }
