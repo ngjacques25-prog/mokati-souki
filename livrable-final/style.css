@@ -2,6 +2,11 @@
    Passe de finition « unslop » (déc. 2026) : espacements sur une grille de 4 px,
    une seule échelle d'arrondis, le doré réservé à l'action principale et à la marque,
    libellés en casse normale, mouvements limités aux changements de couleur. */
+/* Polices dans le projet (17/12/2026) : plus d'appel à Google Fonts, rien n'est transmis à Google. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/playfair-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/playfair-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   /* Fond gris clair « application » (14/12/2026), à la place du crème */
   --bg: oklch(0.962 0.004 75);
@@ -32,7 +37,7 @@
 * { margin: 0; }
 [hidden] { display: none !important; }
 html { scroll-padding: 5rem 0 8rem; }
-body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-wrap: anywhere; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-wrap: anywhere; }
 h1, h2, h3, .serif { font-family: var(--serif); font-weight: 400; line-height: 1.2; text-wrap: balance; }
 h1 { font-size: 1.875rem; letter-spacing: -0.01em; }
 h2 { font-size: 1.375rem; margin-bottom: 12px; }
@@ -62,7 +67,7 @@ noscript { display: block; padding: 32px; text-align: center; }
 .small { font-size: 0.8125rem; color: var(--muted-fg); }
 
 /* Accueil */
-.hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 460px; padding: 20px 20px 24px; overflow: hidden; border-radius: 0 0 32px 32px; background: var(--brown); color: var(--on-dark); }
+.hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 340px; min-height: clamp(280px, 42svh, 460px); padding: 20px 20px 24px; overflow: hidden; border-radius: 0 0 32px 32px; background: var(--brown); color: var(--on-dark); }
 .hero img { position: absolute; inset: 0; object-position: 50% 30%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(18 14 10 / 0.6), transparent 28%, transparent 50%, rgb(18 14 10 / 0.9)); }
 .hero .logo { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 0.875rem; letter-spacing: 0.18em; text-transform: uppercase; }

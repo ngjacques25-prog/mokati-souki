@@ -13,7 +13,9 @@ for (const taille of ["100%", "200%"]) {
       .filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.right > largeur + 1 && !e.closest(".hp"); })
       .map((e) => e.tagName.toLowerCase() + (e.className ? "." + String(e.className).split(" ")[0] : ""));
     const aCompleter = (document.body.innerText.match(/\[à compléter[^\]]*\]/gi) || []).length;
-    resultats.push({ taille, page, largeur, defilementHorizontal: document.documentElement.scrollWidth > largeur, depasse: depasse.slice(0, 5), aCompleter });
+    // Le texte doit vraiment grossir : 32 px à 200 % (sinon une taille est fixée en px dans style.css).
+    const texte = getComputedStyle(document.body).fontSize;
+    resultats.push({ taille, page, largeur, texte, defilementHorizontal: document.documentElement.scrollWidth > largeur, depasse: depasse.slice(0, 5), aCompleter });
   }
 }
 document.documentElement.style.fontSize = "";

@@ -44,3 +44,21 @@ create policy "Le public peut candidater" on public.candidatures_fondateurs
 revoke all on public.liste_attente, public.candidatures_fondateurs from anon;
 grant insert (prenom, email, ville, pour, specialite, consentement) on public.liste_attente to anon;
 grant insert (prenom, nom, email, telephone, specialite, ville, instagram, consentement) on public.candidatures_fondateurs to anon;
+
+-- Un e-mail = une inscription (ajouté le 17/12/2026). L'application affiche alors « tu es déjà inscrit·e ».
+create unique index if not exists liste_attente_email_unique
+  on public.liste_attente (lower(email));
+create unique index if not exists candidatures_fondateurs_email_unique
+  on public.candidatures_fondateurs (lower(email));
+
+-- Fonction de réveil appelée chaque semaine par GitHub (.github/workflows/reveil-supabase.yml).
+-- Elle ne lit aucune donnée.
+create or replace function public.ping()
+returns text
+language sql
+stable
+set search_path = ''
+as $$ select 'ok'::text $$;
+
+revoke all on function public.ping() from public;
+grant execute on function public.ping() to anon;

@@ -38,7 +38,8 @@
         headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify(row),
       });
-      return res.ok;
+      // 409 : cet e-mail est déjà enregistré (règle « un e-mail, une inscription » de la base).
+      return res.ok ? "ok" : res.status === 409 ? "doublon" : false;
     } catch { return false; }
   }
   const EMAIL = '<a href="mailto:mokatisouki@gmail.com">mokatisouki@gmail.com</a>';
@@ -93,7 +94,7 @@
     },
     coiffeur: {
       title: "Candidature fondateur·rice",
-      button: "Préparer ma candidature",
+      button: "Envoyer ma candidature",
       subject: "Candidature coiffeur fondateur MOKATI SOUKI",
       fields: [
         { id: "prenom", label: "Prénom", auto: "given-name", req: "Indique ton prénom." },
@@ -200,7 +201,7 @@
       button.textContent = label;
       if (sent) {
         draft.set(type, null);
-        showSent(entry);
+        showSent(entry, sent === "doublon");
         return;
       }
       const stored = save([...list, entry]);
@@ -212,11 +213,13 @@
   const LABELS = { prenom: "Prénom", nom: "Nom", email: "E-mail", telephone: "Téléphone", ville: "Ville", pour: "Pour", specialite: "Spécialité", instagram: "Réseau" };
 
   // Inscription bien reçue par la base en ligne : rien d'autre à faire, rien n'est gardé sur l'appareil.
-  function showSent(entry) {
+  function showSent(entry, already) {
     const box = $("#formbox");
     box.innerHTML = `<div class="done" tabindex="-1">
-      <h3>Merci ${esc(entry.prenom)}, c'est noté</h3>
-      <p class="lead">${entry.type === "coiffeur"
+      <h3>${already ? `${esc(entry.prenom)}, tu es déjà inscrit·e` : `Merci ${esc(entry.prenom)}, c'est noté`}</h3>
+      <p class="lead">${already
+        ? `Nous avons déjà ${entry.type === "coiffeur" ? "une candidature" : "une inscription"} avec l'e-mail ${esc(entry.email)}. Pas besoin de recommencer : nous te recontacterons.`
+        : entry.type === "coiffeur"
         ? "Ta candidature de coiffeur·se fondateur·rice est bien arrivée. Nous te recontactons très vite."
         : "Tu es sur la liste d'attente. Nous te préviendrons dès que la réservation ouvrira près de chez toi."}</p>
       <p class="note">Une question ou une correction ? Écris-nous à ${CONTACT}.</p>
@@ -302,7 +305,7 @@
   const founders = () => `<div class="page">
     <p class="eyebrow">Coiffeurs & coiffeuses</p>
     <h1>Rejoins les 50 coiffeurs fondateurs MOKATI SOUKI</h1>
-    <p class="lead">Concentre-toi sur ton talent. MOKATI SOUKI s'occupera du reste : visibilité, réservation, paiement, fidélisation (bientôt).</p>
+    <p class="lead">Concentre-toi sur ton talent. MOKATI SOUKI s'occupera du reste : visibilité, réservations, fidélisation de ta clientèle (bientôt).</p>
     <section class="section"><h2>À quoi ressemblera ton profil</h2>
       <div class="card profile"><span class="tag">Exemple — aperçu</span>
         <div class="head"><div class="avatar" id="p-avatar" aria-hidden="true">M</div>
@@ -381,7 +384,7 @@
         : `Une copie reste dans le navigateur de l'appareil utilisé. MOKATI SOUKI ne les reçoit que si tu envoies l'e-mail préparé à la fin du formulaire.`, `En cas de copie sur un appareil partagé, d'autres personnes pourraient voir cette copie. Tu peux l'effacer avec le bouton « Effacer mes infos » affiché après ton inscription, ou depuis la page <a href="#/inscriptions">Inscriptions de cet appareil</a>.`],
       ["Durée de conservation", "[à compléter]"],
       ["Tes droits", `Tu peux demander l'accès, la rectification ou la suppression de tes données en écrivant à ${EMAIL}.`, "Tu peux aussi adresser une réclamation à la CNIL (cnil.fr)."],
-      ["Cookies et mesure d'audience", "L'application ne dépose pas de cookie et ne mesure pas l'audience. Les polices sont chargées depuis Google Fonts.", "Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis), qui enregistre l'adresse IP des visiteurs pour la sécurité du service."],
+      ["Cookies et mesure d'audience", "L'application ne dépose pas de cookie et ne mesure pas l'audience. Les polices sont fournies par le site lui-même : aucune donnée n'est envoyée à Google.", "Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis), qui enregistre l'adresse IP des visiteurs pour la sécurité du service."],
     ]) },
     "/cgu": { title: "Conditions d'utilisation", view: () => legal("Conditions générales d'utilisation", [
       ["Un service en préparation", "MOKATI SOUKI est en cours de préparation. Cette application est un aperçu : elle présente le projet et permet de rejoindre la liste d'attente ou de candidater comme coiffeur·se fondateur·rice."],

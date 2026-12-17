@@ -17,7 +17,8 @@ Mémoire du design de l'application : à lire avant toute création ou modificat
 - Titres en Playfair Display, texte en Inter. Ne pas changer sans accord du propriétaire, même si un skill l'interdit.
 - Un seul bouton doré par écran. Le doré marque aussi l'onglet de la page en cours dans la barre du bas : ce n'est pas un bouton d'action.
 - Textes en français, tutoiement, écriture inclusive avec le point médian (coiffeur·se).
-- Aucune page ne déborde à 320 px ni avec le texte agrandi à 200 %.
+- Aucune page ne déborde à 320 px ni avec le texte agrandi à 200 %. Tailles de texte en `rem`, jamais en `px`, pour suivre le réglage du téléphone.
+- Accueil : la photo de couverture laisse voir les deux grandes cartes de choix sans défiler sur un téléphone de 375 × 812.
 
 ## 3. Tokens
 
@@ -36,7 +37,7 @@ Mémoire du design de l'application : à lire avant toute création ou modificat
 | Erreur | `--danger` | oklch(0.5 0.2 25) |
 | Bordures | `--border` | oklch(0.9 0.005 75) |
 
-- **Polices** : Playfair Display 400 pour les titres (h1 30 px, h2 22 px) ; Inter 400, 500 et 600 pour le texte (16 px, ligne 1,5).
+- **Polices** : fichiers dans `livrable-final/fonts/` (plus de Google Fonts depuis le 17/12/2026). Playfair Display 400 pour les titres (h1 30 px, h2 22 px) ; Inter 400, 500 et 600 pour le texte (16 px, ligne 1,5).
 - **Espacements** : grille de 4 px. Bords de page 20 px, cartes 16 à 20 px, écart entre sections 32 à 40 px.
 - **Arrondis** : contrôles 12 px, cartes 20 px, photos 24 px, boutons pill égaux à la moitié de leur hauteur.
 - **Mouvement** : courbe `cubic-bezier(0.2, 0, 0, 1)`, 150 ms pour les couleurs ; appui = `scale(0.99)`. Voir le skill `animations-mokati`.
