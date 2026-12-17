@@ -55,6 +55,7 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 - [x] Sauvegarder le projet sur GitHub
 - [ ] Connecter le projet Lovable à GitHub
 - [x] Plugin Claude du projet `mokati-souki` : 4 skills (sécurité, test téléphone, animations, veille des reels)
+- [x] Pack design adapté à MOKATI SOUKI : 6 skills (charte, page, audit des inscriptions, plan de tests, pubs Instagram, vidéo papier découpé), 3 agents (critique, amélioration, process) et la charte `design-references/DESIGN.md`
 
 ## Journal
 
@@ -70,3 +71,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 13/12/2026 | Finition du design avec le plugin unslop (espacements, arrondis, libellés, étapes regroupées), proposée en demande de fusion avant publication |
 | 14/12/2026 | Fond crème remplacé par un gris clair « application » (cartes et champs en blanc) ; deux autres fonds proposés : blanc doux et sombre |
 | 17/12/2026 | 21 reels Instagram lus (conversation « Le J ») : idées classées dans `IDEES-REELS.md`, plugin `mokati-souki` créé avec 4 skills, contrôle de sécurité réussi (lecture, modification et suppression publiques refusées ; aucun secret dans l'historique ; aucune page ne déborde à 320 px ni à 200 %), piège à robots ajouté aux formulaires |
+| 17/12/2026 | Pack de skills design reçu en PDF, adapté à MOKATI SOUKI dans le plugin : charte écrite dans `design-references/DESIGN.md` à partir de `style.css`, 6 skills et 3 agents en français ; vérifié sur le site en ligne (polices, aucun emoji, aucun point d'exclamation, un seul bouton doré d'action par écran) |
