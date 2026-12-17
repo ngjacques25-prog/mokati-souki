@@ -44,7 +44,7 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 - [ ] Ajouter les micro-animations choisies (skill `animations-mokati`, voir `IDEES-REELS.md`)
 - [ ] Activer la double authentification sur les comptes Supabase et GitHub
 - [x] Corrections rapides de l'audit du 17/12/2026 : bouton « Envoyer ma candidature », mot « paiement » retiré, photo d'accueil réduite (les deux choix visibles sans défiler), texte qui suit le réglage du téléphone, polices dans le projet (plus d'appel à Google)
-- [ ] Coller `supabase/2026-12-17-doublons-et-veille.sql` dans Supabase (SQL Editor > Run) : refus des doublons d'e-mail et fonction de réveil
+- [x] Coller `supabase/2026-12-17-doublons-et-veille.sql` dans Supabase (SQL Editor > Run) : refus des doublons d'e-mail et fonction de réveil
 - [x] Robot GitHub qui réveille la base deux fois par semaine (`.github/workflows/reveil-supabase.yml`), actif une fois fusionné dans `main`
 - [ ] Bloc « Qui est derrière MOKATI SOUKI » (photo et 2 phrases) et avantages des coiffeurs fondateurs
 - [ ] Compteur de visites sans cookies et liens Instagram suivis (UTM), avec mise à jour de la page Confidentialité
@@ -78,3 +78,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 17/12/2026 | 21 reels Instagram lus (conversation « Le J ») : idées classées dans `IDEES-REELS.md`, plugin `mokati-souki` créé avec 4 skills, contrôle de sécurité réussi (lecture, modification et suppression publiques refusées ; aucun secret dans l'historique ; aucune page ne déborde à 320 px ni à 200 %), piège à robots ajouté aux formulaires |
 | 17/12/2026 | Pack de skills design reçu en PDF, adapté à MOKATI SOUKI dans le plugin : charte écrite dans `design-references/DESIGN.md` à partir de `style.css`, 6 skills et 3 agents en français ; vérifié sur le site en ligne (polices, aucun emoji, aucun point d'exclamation, un seul bouton doré d'action par écran) |
 | 17/12/2026 | Audit avec les nouveaux skills (sécurité 8/8, téléphone OK, inscriptions ~60/100, charte respectée) puis corrections rapides : bouton renommé, « paiement » retiré, photo d'accueil réduite, taille du texte, polices hébergées dans le projet, message « déjà inscrit·e », règle anti-doublons et robot de réveil de la base préparés |
+| 17/12/2026 | Règles anti-doublons et fonction de réveil exécutées dans Supabase (SQL Editor) : réveil vérifié (réponse « ok »), les 8 tests de sécurité passent toujours |
