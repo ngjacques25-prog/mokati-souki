@@ -120,6 +120,7 @@
           : `<input ${attrs} type="${x.type || "text"}" autocomplete="${x.auto || "off"}" maxlength="120">`;
         return `<div id="w-${x.id}"${x.when ? " hidden" : ""}><label for="f-${x.id}">${x.label}${x.req ? "" : " <i>(facultatif)</i>"}</label>${control}<p class="err" id="e-${x.id}"></p></div>`;
       }).join("")}
+      <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
       <div><label class="check"><input type="checkbox" id="f-accord" name="accord" required aria-describedby="e-accord"><span>J'accepte d'être recontacté·e pour le lancement. <a href="#/confidentialite">Confidentialité</a></span></label><p class="err" id="e-accord"></p></div>
       <div><p class="err" id="e-form" role="alert"></p><button class="btn wide" type="submit">${f.button}</button></div>
     </form></div></section>`;
@@ -158,6 +159,8 @@
       ev.preventDefault();
       const button = form.querySelector('button[type="submit"]');
       if (button.disabled) return;
+      // Piège à robots : ce champ est invisible pour les humains. S'il est rempli, on n'envoie rien.
+      if (form.elements.site.value) { form.innerHTML = '<p class="lead">Merci !</p>'; return; }
       const entry = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type, date: new Date().toISOString() };
       const errors = {};
       for (const x of conf.fields) {

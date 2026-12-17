@@ -39,6 +39,10 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 - [x] Mettre l'aperçu en ligne (GitHub Pages : https://ngjacques25-prog.github.io/mokati-souki/)
 - [ ] Faire tester l'aperçu par 3 à 5 vrais coiffeurs et clients, sur leurs téléphones
 - [ ] Vérifier l'export des inscriptions dans Excel
+- [x] Contrôle de sécurité avant diffusion (skill `securite-avant-lancement`) : règles de la base, historique Git, HTTPS, affichage téléphone
+- [x] Piège à robots dans les deux formulaires
+- [ ] Ajouter les micro-animations choisies (skill `animations-mokati`, voir `IDEES-REELS.md`)
+- [ ] Activer la double authentification sur les comptes Supabase et GitHub
 
 ### Lancement des fondateurs
 
@@ -50,6 +54,7 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 
 - [x] Sauvegarder le projet sur GitHub
 - [ ] Connecter le projet Lovable à GitHub
+- [x] Plugin Claude du projet `mokati-souki` : 4 skills (sécurité, test téléphone, animations, veille des reels)
 
 ## Journal
 
@@ -64,3 +69,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 13/12/2026 | Dépôt rendu public et GitHub Pages activé : l'aperçu est en ligne sur https://ngjacques25-prog.github.io/mokati-souki/ |
 | 13/12/2026 | Finition du design avec le plugin unslop (espacements, arrondis, libellés, étapes regroupées), proposée en demande de fusion avant publication |
 | 14/12/2026 | Fond crème remplacé par un gris clair « application » (cartes et champs en blanc) ; deux autres fonds proposés : blanc doux et sombre |
+| 17/12/2026 | 21 reels Instagram lus (conversation « Le J ») : idées classées dans `IDEES-REELS.md`, plugin `mokati-souki` créé avec 4 skills, contrôle de sécurité réussi (lecture, modification et suppression publiques refusées ; aucun secret dans l'historique ; aucune page ne déborde à 320 px ni à 200 %), piège à robots ajouté aux formulaires |

@@ -22,6 +22,8 @@ Le propriétaire du projet n'est pas développeur : réponds en français, en te
 | `notion-a-publier/` | Cahier des charges, état de l'existant, sauvegarde d'une page Notion supprimée |
 | `Rapport-QA-Mokati.html` | Rapport de test : 5 utilisateurs simulés, 15 tests |
 | `SUIVI.md` | Étapes, actions à cocher et journal daté |
+| `IDEES-REELS.md` | Idées tirées des reels Instagram, classées : à appliquer, plus tard, pas pour nous |
+| `plugins/mokati-souki/` | Plugin Claude du projet : skills `securite-avant-lancement`, `test-telephone`, `animations-mokati`, `veille-reels`. Déclaré dans `.claude-plugin/marketplace.json` |
 | `application/` | Ancienne version, remplacée par `livrable-final/`. Ignorée par Git, à ne plus modifier |
 
 Dans `app.js`, les deux formulaires sont décrits dans `FORMS`, les pages dans `ROUTES`. La navigation passe par l'adresse après `#` (`#/fondateurs`, `#/liste-attente`, `#/inscriptions`, pages légales).

@@ -179,3 +179,6 @@ footer a:hover { text-decoration: underline; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Piège à robots : champ hors de l'écran, invisible pour les humains */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

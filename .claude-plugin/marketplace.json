@@ -1,0 +1,12 @@
+{
+  "name": "mokati",
+  "description": "Outils Claude du projet MOKATI SOUKI",
+  "owner": { "name": "MOKATI SOUKI" },
+  "plugins": [
+    {
+      "name": "mokati-souki",
+      "source": "./plugins/mokati-souki",
+      "description": "Vérifications avant lancement, test sur téléphone, micro-animations et veille Instagram pour l'application MOKATI SOUKI"
+    }
+  ]
+}
