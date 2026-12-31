@@ -23,10 +23,10 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 
 ### Décisions à prendre
 
-- [ ] Choisir le scénario du MVP (recommandé : équilibré, avec demande de réservation et e-mails)
-- [ ] Choisir le mode de réservation (recommandé : par demande, le coiffeur confirme)
-- [ ] Décider du paiement en ligne dans le MVP (recommandé : non, règlement sur place au début)
-- [ ] Choisir la ville de lancement (recommandé : Paris et Île-de-France)
+- [x] Choisir le scénario du MVP : équilibré, avec demande de réservation et e-mails (décidé le 13/12/2026)
+- [x] Choisir le mode de réservation : par demande, le coiffeur confirme (décidé le 13/12/2026)
+- [x] Paiement en ligne dans le MVP : non, règlement sur place au début (décidé le 13/12/2026)
+- [x] Ville de lancement : Paris et Île-de-France (décidé le 13/12/2026)
 - [ ] Lister les champs du profil pro
 
 ### Aperçu en ligne
@@ -35,7 +35,7 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 - [x] Écrire les tables et les règles de sécurité (`supabase/schema.sql`)
 - [x] Créer le projet Supabase, exécuter `schema.sql` et coller l'URL et la clé publique dans `livrable-final/app.js`
 - [x] Vérifier qu'une inscription de test arrive bien dans Supabase
-- [ ] Compléter les pages légales : statut juridique, adresse, hébergeur, durée de conservation, responsabilité, droit applicable
+- [ ] Compléter les pages légales : fait le 31/12/2026 (EI, SIREN, APE, hébergeur, durée de conservation, responsabilité, droit applicable) ; **reste l'adresse à publier**, puis relecture par un professionnel
 - [x] Mettre l'aperçu en ligne (GitHub Pages : https://ngjacques25-prog.github.io/mokati-souki/)
 - [ ] Faire tester l'aperçu par 3 à 5 vrais coiffeurs et clients, sur leurs téléphones
 - [ ] Vérifier l'export des inscriptions dans Excel
@@ -46,7 +46,7 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 - [x] Corrections rapides de l'audit du 17/12/2026 : bouton « Envoyer ma candidature », mot « paiement » retiré, photo d'accueil réduite (les deux choix visibles sans défiler), texte qui suit le réglage du téléphone, polices dans le projet (plus d'appel à Google)
 - [x] Coller `supabase/2026-12-17-doublons-et-veille.sql` dans Supabase (SQL Editor > Run) : refus des doublons d'e-mail et fonction de réveil
 - [x] Robot GitHub qui réveille la base deux fois par semaine (`.github/workflows/reveil-supabase.yml`), actif une fois fusionné dans `main`
-- [ ] Bloc « Qui est derrière MOKATI SOUKI » (photo et 2 phrases) et avantages des coiffeurs fondateurs
+- [ ] Bloc « Qui est derrière MOKATI SOUKI » (photo et 2 phrases) ; avantages des coiffeurs fondateurs : faits le 31/12/2026
 - [ ] Compteur de visites sans cookies et liens Instagram suivis (UTM), avec mise à jour de la page Confidentialité
 
 ### Lancement des fondateurs
@@ -80,3 +80,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 17/12/2026 | Audit avec les nouveaux skills (sécurité 8/8, téléphone OK, inscriptions ~60/100, charte respectée) puis corrections rapides : bouton renommé, « paiement » retiré, photo d'accueil réduite, taille du texte, polices hébergées dans le projet, message « déjà inscrit·e », règle anti-doublons et robot de réveil de la base préparés |
 | 17/12/2026 | Règles anti-doublons et fonction de réveil exécutées dans Supabase (SQL Editor) : réveil vérifié (réponse « ok »), les 8 tests de sécurité passent toujours |
 | 31/12/2026 | Page Coiffeurs, inspirée de l'analyse de Zolani : aperçu du profil mis en avant (« Vois ton profil prendre forme » + lien « Commencer avec mon prénom » qui place le curseur dans le formulaire) et nouveau bloc « Ce qui reste à toi » (prix et créneaux, clientèle, candidature gratuite et sans engagement). Testé à 375 et 320 px, aucun débordement |
+| 31/12/2026 | Décisions de Jacques appliquées : aucune commission sur les clients amenés par le coiffeur (commission seulement sur les nouveaux clients apportés par MOKATI), offre fondateur sur la page Coiffeurs (50 places, badge, mise en avant, avantages à vie, page à partager « bientôt »), page pro à partager ajoutée à la Phase 1. Pages légales complétées avec le statut EI, le SIREN 134 391 713 et l'APE 63.12Z (adresse encore à fournir). Sécurité : règle CSP dans la page, délai maximal de 10 s pour l'envoi, mention des moins de 15 ans. Testé à 375 et 320 px et à 200 %, aucune erreur |

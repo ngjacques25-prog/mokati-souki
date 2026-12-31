@@ -41,11 +41,9 @@ Dans `app.js`, les deux formulaires sont décrits dans `FORMS`, les pages dans `
 - **Dépôt GitHub privé**, avec des commits signés par l'adresse anonyme GitHub (`367607393+ngjacques25-prog@users.noreply.github.com`), jamais l'e-mail personnel.
 - **Suivi dans `SUIVI.md`** : le connecteur GitHub de Claude n'a pas accès au dépôt (erreur 404), donc pas d'issues pour l'instant.
 
-## Décisions encore ouvertes
+## Décisions prises par Jacques (13/12 et 31/12/2026)
 
-Recommandations du cahier des charges, à faire valider :
-
-| Décision | Recommandation |
+| Décision | Choix |
 | --- | --- |
 | Scénario du MVP | Équilibré : demande de réservation et e-mails |
 | Mode de réservation | Par demande, le coiffeur confirme |
@@ -53,12 +51,16 @@ Recommandations du cahier des charges, à faire valider :
 | Ville de lancement | Paris et Île-de-France |
 | Prix et créneaux | Fixés par le coiffeur |
 | Format mobile | Site installable (PWA) |
+| Monétisation (31/12) | Aucune commission sur les clients que le coiffeur amène lui-même ; commission seulement sur les nouveaux clients apportés par MOKATI. Taux non fixé : ne jamais afficher de chiffre sans accord |
+| Offre fondateur (31/12) | 50 places : badge Fondateur, mise en avant au lancement, avantages fondateur à vie, page à partager (bientôt) |
+| Page pro à partager (31/12) | Lien à mettre dans la bio Instagram, utilisable avec ses propres clients : dans la Phase 1 du MVP |
+| Statut juridique (déc. 2026) | Micro-entreprise : Jacques Nguenguema EI, nom commercial MOKATI SOUKI, SIREN 134 391 713, APE 63.12Z. Immatriculation au RCS de Paris en cours (régularisation demandée par le greffe le 22/12) |
 
 ## Reste à faire
 
 Par ordre de priorité. La liste complète est dans `SUIVI.md`.
 
-1. Compléter les pages légales dans `ROUTES` de `app.js` : statut juridique, adresse, hébergeur, durée de conservation, responsabilité, droit applicable.
+1. Pages légales : complétées le 31/12/2026 sauf l'adresse de l'éditeur (Jacques doit choisir domicile ou domiciliation), puis relecture par un professionnel.
 2. Mettre l'aperçu en ligne (Netlify, GitHub Pages ou Lovable).
 3. Faire tester par 3 à 5 vrais coiffeurs et clients, sur leurs téléphones.
 4. Trancher les décisions ouvertes ci-dessus, puis lister les champs du profil pro.

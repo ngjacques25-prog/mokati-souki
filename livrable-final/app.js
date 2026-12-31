@@ -37,6 +37,8 @@
         method: "POST",
         headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify(row),
+        // Au bout de 10 secondes sans réponse, on abandonne : l'e-mail de secours est alors proposé.
+        signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined,
       });
       // 409 : cet e-mail est déjà enregistré (règle « un e-mail, une inscription » de la base).
       return res.ok ? "ok" : res.status === 409 ? "doublon" : false;
@@ -122,7 +124,7 @@
         return `<div id="w-${x.id}"${x.when ? " hidden" : ""}><label for="f-${x.id}">${x.label}${x.req ? "" : " <i>(facultatif)</i>"}</label>${control}<p class="err" id="e-${x.id}"></p></div>`;
       }).join("")}
       <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
-      <div><label class="check"><input type="checkbox" id="f-accord" name="accord" required aria-describedby="e-accord"><span>J'accepte d'être recontacté·e pour le lancement. <a href="#/confidentialite">Confidentialité</a></span></label><p class="err" id="e-accord"></p></div>
+      <div><label class="check"><input type="checkbox" id="f-accord" name="accord" required aria-describedby="e-accord"><span>J'accepte d'être recontacté·e pour le lancement. <a href="#/confidentialite">Confidentialité</a></span></label><p class="small">Tu as moins de 15 ans ? Demande à un parent de s'inscrire pour toi.</p><p class="err" id="e-accord"></p></div>
       <div><p class="err" id="e-form" role="alert"></p><button class="btn wide" type="submit">${f.button}</button></div>
     </form></div></section>`;
   }
@@ -326,8 +328,16 @@
     <section class="section"><h2>Ce qui reste à toi</h2>
       <ul class="steps">
         <li><b>1</b><span>Tes prix et tes créneaux<small>C'est toi qui les fixes.</small></span></li>
-        <li><b>2</b><span>Ta clientèle<small>Tes clients restent les tiens.</small></span></li>
+        <li><b>2</b><span>Ta clientèle<small>Tes clients restent les tiens : aucune commission sur les clients que tu amènes toi-même. MOKATI SOUKI se rémunère seulement sur les nouveaux clients qu'il t'apporte.</small></span></li>
         <li><b>3</b><span>Candidater est gratuit<small>Sans engagement : on en parle ensemble avant le lancement.</small></span></li>
+      </ul>
+    </section>
+    <section class="section"><div class="titleline"><h2>L'offre fondateur</h2><span class="tag">50 places</span></div>
+      <ul class="steps">
+        <li><b>1</b><span>Badge Fondateur<small>Affiché sur ton profil, pour toujours.</small></span></li>
+        <li><b>2</b><span>Mis en avant au lancement<small>Ton profil parmi les premiers que verront les clients.</small></span></li>
+        <li><b>3</b><span>Tes avantages fondateur à vie<small>Ils restent les tiens, même quand MOKATI SOUKI grandira.</small></span></li>
+        <li><b>4</b><span>Ta page MOKATI à partager<small>Bientôt : un lien à mettre dans ta bio Instagram pour que tes clients réservent directement.</small></span></li>
       </ul>
     </section>${formHtml("coiffeur")}</div>`;
 
@@ -388,24 +398,27 @@
     "/liste-attente": { title: "Liste d'attente", view: waitlist, bind: bindForm },
     "/inscriptions": { title: "Inscriptions", view: entries, bind: bindEntries },
     "/mentions-legales": { title: "Mentions légales", view: () => legal("Mentions légales", [
-      ["Éditeur", "MOKATI SOUKI — statut juridique : [à compléter]", "Adresse : [à compléter]", "Directeur de la publication : Jacques Nguenguema", `Contact : ${EMAIL}`],
+      ["Éditeur", "Jacques Nguenguema, entrepreneur individuel (EI), sous le nom commercial MOKATI SOUKI", "SIREN : 134 391 713 (immatriculation au registre du commerce et des sociétés de Paris en cours)", "Code APE : 63.12Z — Portails Internet", "Adresse : [à compléter]", "Directeur de la publication : Jacques Nguenguema", `Contact : ${EMAIL}`],
       ["Hébergeur", "GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Site : github.com"],
     ]) },
     "/confidentialite": { title: "Confidentialité", view: () => legal("Politique de confidentialité", [
+      ["Responsable du traitement", `Jacques Nguenguema, entrepreneur individuel, MOKATI SOUKI (SIREN 134 391 713). Contact : ${EMAIL}.`],
       ["Données collectées", "Via le formulaire coiffeurs fondateurs : identité, coordonnées de contact, spécialité, ville et réseaux sociaux.", "Via la liste d'attente clients : prénom, e-mail, ville, personnes à coiffer et coiffure recherchée."],
       ["Finalité", "Ces données servent uniquement à te recontacter pour le lancement de MOKATI SOUKI."],
+      ["Base légale", `Ton consentement, donné en cochant la case du formulaire. Tu peux le retirer à tout moment en écrivant à ${EMAIL}. Si tu as moins de 15 ans, un parent doit s'inscrire pour toi.`],
       ["Où sont-elles ?", SUPABASE_URL
         ? "Elles sont enregistrées dans une base de données hébergée par Supabase, sur des serveurs situés dans l'Union européenne. Seule l'équipe MOKATI SOUKI peut les consulter. Si l'envoi en ligne échoue, une copie reste dans le navigateur de l'appareil et un e-mail prêt à envoyer t'est proposé."
         : `Une copie reste dans le navigateur de l'appareil utilisé. MOKATI SOUKI ne les reçoit que si tu envoies l'e-mail préparé à la fin du formulaire.`, `En cas de copie sur un appareil partagé, d'autres personnes pourraient voir cette copie. Tu peux l'effacer avec le bouton « Effacer mes infos » affiché après ton inscription, ou depuis la page <a href="#/inscriptions">Inscriptions de cet appareil</a>.`],
-      ["Durée de conservation", "[à compléter]"],
-      ["Tes droits", `Tu peux demander l'accès, la rectification ou la suppression de tes données en écrivant à ${EMAIL}.`, "Tu peux aussi adresser une réclamation à la CNIL (cnil.fr)."],
+      ["Qui reçoit ces données ?", "Seulement MOKATI SOUKI et ses prestataires techniques : Supabase Inc. (base de données, serveurs dans l'Union européenne), GitHub, Inc. (hébergement du site) et Google (boîte Gmail qui reçoit les inscriptions envoyées par e-mail). Elles ne sont ni vendues ni louées."],
+      ["Durée de conservation", "Jusqu'au lancement de MOKATI SOUKI, puis 12 mois au maximum si tu ne donnes pas suite. Tu peux demander leur suppression à tout moment."],
+      ["Tes droits", `Tu peux demander l'accès, la rectification, la suppression, la limitation ou la portabilité de tes données, t'opposer à leur utilisation et retirer ton consentement, en écrivant à ${EMAIL}.`, "Tu peux aussi adresser une réclamation à la CNIL (cnil.fr)."],
       ["Cookies et mesure d'audience", "L'application ne dépose pas de cookie et ne mesure pas l'audience. Les polices sont fournies par le site lui-même : aucune donnée n'est envoyée à Google.", "Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis), qui enregistre l'adresse IP des visiteurs pour la sécurité du service."],
     ]) },
     "/cgu": { title: "Conditions d'utilisation", view: () => legal("Conditions générales d'utilisation", [
       ["Un service en préparation", "MOKATI SOUKI est en cours de préparation. Cette application est un aperçu : elle présente le projet et permet de rejoindre la liste d'attente ou de candidater comme coiffeur·se fondateur·rice."],
       ["Pas de réservation ni de paiement", "Aucune réservation et aucun paiement ne sont possibles pour l'instant."],
-      ["Responsabilité", "[à compléter]"],
-      ["Droit applicable", "[à compléter]"],
+      ["Responsabilité", "MOKATI SOUKI veille à l'exactitude des informations présentées, sans pouvoir garantir l'absence d'erreur. L'aperçu peut évoluer ou être interrompu à tout moment. La responsabilité de MOKATI SOUKI ne peut être engagée qu'en cas de faute prouvée, dans les limites prévues par la loi."],
+      ["Droit applicable", "Ces conditions sont soumises au droit français. En cas de désaccord, une solution amiable sera recherchée en priorité, en écrivant à l'adresse de contact. À défaut, les tribunaux français sont compétents, sous réserve des règles qui protègent les consommateurs."],
       ["Contact", EMAIL],
     ]) },
   };
