@@ -35,7 +35,7 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 - [x] Écrire les tables et les règles de sécurité (`supabase/schema.sql`)
 - [x] Créer le projet Supabase, exécuter `schema.sql` et coller l'URL et la clé publique dans `livrable-final/app.js`
 - [x] Vérifier qu'une inscription de test arrive bien dans Supabase
-- [ ] Compléter les pages légales : fait le 31/12/2026 (EI, SIREN, APE, hébergeur, durée de conservation, responsabilité, droit applicable) ; **reste l'adresse à publier**, puis relecture par un professionnel
+- [ ] Compléter les pages légales : fait le 31/12/2026 (EI, SIREN, APE, hébergeur, durée de conservation, responsabilité, droit applicable) ; adresse retirée à la demande de Jacques (pas d'adresse de domicile) : **adresse de domiciliation à ajouter avant toute diffusion large**, puis relecture par un professionnel
 - [x] Mettre l'aperçu en ligne (GitHub Pages : https://ngjacques25-prog.github.io/mokati-souki/)
 - [ ] Faire tester l'aperçu par 3 à 5 vrais coiffeurs et clients, sur leurs téléphones
 - [ ] Vérifier l'export des inscriptions dans Excel
@@ -84,3 +84,4 @@ Chaque case cochée correspond à une étape terminée. L'historique des changem
 | 31/12/2026 | Incident : inscription test de Jacques (téléphone) basculée sur l'e-mail de secours. Cause trouvée : l'adresse de la base Supabase ne répond plus depuis le 28/12 (robot de réveil en échec le 28/12, le 31/12 et lors d'un lancement manuel, erreur « adresse introuvable ») : projet très probablement mis en pause. La règle de sécurité du site n'est pas en cause. À faire par Jacques : se connecter à Supabase et cliquer sur « Restore project », puis refaire le test |
 | 31/12/2026 | Base Supabase relancée par Jacques (« Resume project »), réveil vérifié : réponse 200 « ok ». Robot de réveil passé de 2 fois par semaine à 3 fois par jour, comme le recommande Supabase |
 | 31/12/2026 | Test réel réussi depuis le téléphone de Jacques (5G) : « Merci…, c'est noté », inscription enregistrée dans Supabase avec la règle de sécurité CSP active. Ligne de test « Test jacques » (mokatisouki+test2@gmail.com) à supprimer dans Table Editor |
+| 31/12/2026 | Mentions légales : ligne « Adresse » retirée à la demande de Jacques (pas d'adresse de domicile en ligne). L'éditeur reste « Jacques Nguenguema EI, nom commercial MOKATI SOUKI » ; une adresse (domiciliation) reste obligatoire à terme |

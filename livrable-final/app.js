@@ -398,7 +398,7 @@
     "/liste-attente": { title: "Liste d'attente", view: waitlist, bind: bindForm },
     "/inscriptions": { title: "Inscriptions", view: entries, bind: bindEntries },
     "/mentions-legales": { title: "Mentions légales", view: () => legal("Mentions légales", [
-      ["Éditeur", "Jacques Nguenguema, entrepreneur individuel (EI), sous le nom commercial MOKATI SOUKI", "SIREN : 134 391 713 (immatriculation au registre du commerce et des sociétés de Paris en cours)", "Code APE : 63.12Z — Portails Internet", "Adresse : [à compléter]", "Directeur de la publication : Jacques Nguenguema", `Contact : ${EMAIL}`],
+      ["Éditeur", "Jacques Nguenguema, entrepreneur individuel (EI), sous le nom commercial MOKATI SOUKI", "SIREN : 134 391 713 (immatriculation au registre du commerce et des sociétés de Paris en cours)", "Code APE : 63.12Z — Portails Internet","Directeur de la publication : Jacques Nguenguema", `Contact : ${EMAIL}`],
       ["Hébergeur", "GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Site : github.com"],
     ]) },
     "/confidentialite": { title: "Confidentialité", view: () => legal("Politique de confidentialité", [
