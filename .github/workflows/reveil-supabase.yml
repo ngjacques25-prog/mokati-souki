@@ -1,13 +1,15 @@
 # Réveil hebdomadaire de la base Supabase de MOKATI SOUKI.
 # Les projets Supabase gratuits se mettent en pause après une semaine sans activité :
 # les inscriptions basculeraient alors sur l'envoi par e-mail.
-# Ce robot appelle la fonction « ping » (elle ne lit aucune donnée) deux fois par semaine.
+# Ce robot appelle la fonction « ping » (elle ne lit aucune donnée) trois fois par jour.
+# 31/12/2026 : deux fois par semaine ne suffisait pas (pause le 28/12). Supabase recommande
+# « quelques requêtes par jour » pour éviter la pause.
 # La clé utilisée est la clé publique, déjà présente dans livrable-final/app.js.
 name: Réveil de la base Supabase
 
 on:
   schedule:
-    - cron: "17 6 * * 1,4"   # lundi et jeudi, 6 h 17 (heure de Londres)
+    - cron: "17 */8 * * *"   # toutes les 8 heures (0 h 17, 8 h 17, 16 h 17, heure de Londres)
   workflow_dispatch:          # bouton « Run workflow » pour le lancer à la main
 
 permissions:
