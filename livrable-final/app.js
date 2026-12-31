@@ -138,6 +138,13 @@
     if (!form) return;
     const type = form.dataset.form;
     const conf = FORMS[type];
+    // Lien « Commencer avec mon prénom » : va au champ sans changer de page.
+    document.querySelectorAll("[data-goto]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const field = document.getElementById(a.dataset.goto);
+      field?.scrollIntoView({ block: "center" });
+      field?.focus({ preventScroll: true });
+    }));
 
     const sync = () => {
       for (const x of conf.fields) if (x.when) $(`#w-${x.id}`).hidden = form.elements[x.when].value !== OTHER;
@@ -306,7 +313,8 @@
     <p class="eyebrow">Coiffeurs & coiffeuses</p>
     <h1>Rejoins les 50 coiffeurs fondateurs MOKATI SOUKI</h1>
     <p class="lead">Concentre-toi sur ton talent. MOKATI SOUKI s'occupera du reste : visibilité, réservations, fidélisation de ta clientèle (bientôt).</p>
-    <section class="section"><h2>À quoi ressemblera ton profil</h2>
+    <section class="section"><h2>Vois ton profil prendre forme</h2>
+      <p class="small">Remplis le formulaire plus bas : ton prénom, ta spécialité et ta ville s'affichent ici en direct. <a href="#f-prenom" data-goto="f-prenom">Commencer avec mon prénom</a></p>
       <div class="card profile"><span class="tag">Exemple — aperçu</span>
         <div class="head"><div class="avatar" id="p-avatar" aria-hidden="true">M</div>
           <div><p class="name" id="p-name">Ton prénom</p><p class="small meta"><span id="p-spec">Ta spécialité</span><span id="p-city">Ta ville</span></p></div></div>
@@ -314,6 +322,13 @@
         <p class="small badges-title">Badges bientôt disponibles</p>
         <div class="badges">${["Expert Tresses", "Expert Locks", "Expert Barber", "Coiffeur Certifié MOKATI SOUKI"].map((b) => `<span>${b}</span>`).join("")}</div>
       </div>
+    </section>
+    <section class="section"><h2>Ce qui reste à toi</h2>
+      <ul class="steps">
+        <li><b>1</b><span>Tes prix et tes créneaux<small>C'est toi qui les fixes.</small></span></li>
+        <li><b>2</b><span>Ta clientèle<small>Tes clients restent les tiens.</small></span></li>
+        <li><b>3</b><span>Candidater est gratuit<small>Sans engagement : on en parle ensemble avant le lancement.</small></span></li>
+      </ul>
     </section>${formHtml("coiffeur")}</div>`;
 
   const waitlist = (params) => `<div class="page">
