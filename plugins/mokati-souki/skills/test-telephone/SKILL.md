@@ -9,7 +9,7 @@ Règle du projet : aucune page ne doit déborder, à 375 × 812, à 320 × 640, 
 
 ## Étapes
 
-1. Ouvrir l'application dans le navigateur intégré : la configuration `mokati-apercu` de `.claude/launch.json` (aperçu local), ou l'aperçu en ligne https://ngjacques25-prog.github.io/mokati-souki/livrable-final/ pour tester la version publiée.
+1. Ouvrir l'application dans le navigateur intégré : la configuration `mokati-apercu` de `.claude/launch.json` (aperçu local), ou l'aperçu en ligne https://mokatisouki.fr/livrable-final/ pour tester la version publiée.
 2. Régler la taille de l'écran sur 320 × 640 (puis refaire en 375 × 812).
 3. Exécuter dans la page le contenu de `verifier-pages.js` (dans le dossier de ce skill). Il parcourt toutes les pages, à 100 % puis 200 %, et rend un tableau : page, largeur, éléments qui dépassent, nombre de passages « [à compléter] ». Ajouter à la liste `PAGES` du script toute nouvelle page de `ROUTES` dans `app.js`.
 4. Pour chaque élément qui dépasse, faire une capture d'écran de la page concernée et corriger dans `livrable-final/style.css`.

@@ -9,7 +9,7 @@ Objectif : trouver ce qui empêche un visiteur de rejoindre la liste d'attente o
 
 ## 1. Récupérer la page
 
-- Par défaut, l'aperçu en ligne : https://ngjacques25-prog.github.io/mokati-souki/livrable-final/ ; l'ouvrir dans le navigateur intégré **en format téléphone (375 × 812)**, puisque la plupart des visiteurs viennent d'Instagram sur mobile. Faire une capture de chaque écran.
+- Par défaut, l'aperçu en ligne : https://mokatisouki.fr/livrable-final/ ; l'ouvrir dans le navigateur intégré **en format téléphone (375 × 812)**, puisque la plupart des visiteurs viennent d'Instagram sur mobile. Faire une capture de chaque écran.
 - Ou le code dans `livrable-final/app.js` (pages dans `ROUTES`, formulaires dans `FORMS`).
 - Ce qu'on ne peut pas voir (vitesse réelle, provenance des visiteurs) est noté « non vérifié ».
 - Ne jamais envoyer un vrai formulaire pendant l'audit : les inscriptions partent dans la vraie base.

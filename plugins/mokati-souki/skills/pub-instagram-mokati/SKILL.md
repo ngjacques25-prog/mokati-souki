@@ -31,7 +31,7 @@ Un verdict par point, avec les deux textes cités côte à côte.
    - `utm_campaign` : public-ville-mois, par exemple `fondateurs-paris-2027-01`
    - `utm_content` : la variante du post, par exemple `photo-tresses`
 
-   Exemple : `https://ngjacques25-prog.github.io/mokati-souki/livrable-final/?utm_source=instagram&utm_medium=bio&utm_campaign=liste-paris-2027-01#/liste-attente` (les paramètres avant le `#`, la page après).
+   Exemple : `https://mokatisouki.fr/livrable-final/?utm_source=instagram&utm_medium=bio&utm_campaign=liste-paris-2027-01#/liste-attente` (les paramètres avant le `#`, la page après).
 3. **Ce qu'on mesure** : vues du post, clics sur le lien (statistiques Instagram), inscriptions (Supabase). Aujourd'hui l'application **n'enregistre pas** la source UTM. La faire suivre jusqu'à la base demande une nouvelle colonne dans `supabase/schema.sql`, un changement dans `app.js`, et une mise à jour de la page Confidentialité : le proposer au propriétaire, ne pas le faire sans son accord.
 4. **Diagnostic du parcours**, si des chiffres existent :
    - peu de clics par rapport aux vues : le post ou le public visé ne marche pas ;

@@ -117,6 +117,7 @@ Si la connexion GitHub doit être refaite (fenêtre « Connect to GitHub »), la
 ## Liens
 
 - Dépôt GitHub (privé) : https://github.com/ngjacques25-prog/mokati-souki
+- Site en ligne : https://mokatisouki.fr (nom de domaine OVHcloud, servi par GitHub Pages)
 - Site Lovable publié : https://mokati-souki.lovable.app
 - Projet Lovable : « Afro Hair Hub » (espace « jacques' Lovable »)
 - Rapport QA sur Google Drive : « Rapport de test QA - Application MOKATI SOUKI »
